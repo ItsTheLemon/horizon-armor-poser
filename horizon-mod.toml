@@ -1,0 +1,86 @@
+id = "armorposer"
+name = "Armor Poser"
+version = "16.0.2-horizon.1"
+authors = ["Mrbysco (original)", "ItsTheLemon (Horizon port)"]
+license = "MIT"
+api = "0.2"
+side = "client"
+capabilities = ["registries"]
+namespaces = ["armorposer_config", "armorposer_cloth"]
+ported_from = { id = "armorposer", version = "16.0.2", license = "MIT", url = "https://github.com/Mrbysco/armor-poser" }
+description = "Pose armor stands from a screen: arms, legs, rotation, size, presets and more. Unofficial Horizon port of Armor Poser by Mrbysco, https://github.com/Mrbysco/Armor-Poser."
+credits = "Original mod: Armor Poser by Mrbysco, https://modrinth.com/mod/armor-poser"
+homepage = "https://github.com/ItsTheLemon/horizon-armor-poser"
+
+[native]
+game = "26.4.1"
+horizon = "ee172b7b26ebc080a62d0914363e5e3c4de68c84"
+mixins = "4b21053b491513f3991272cca1898e39889de06c"
+
+# The client keeps each armor stand's UUID, `invisible`, `no_gravity` and `name_visible`, but the
+# API hands them to the server only: copied out at the start of each client tick.
+[[native.mixin]]
+id = "armorposer_tick_pre"
+target = "horizon_client::game::native_hooks::client_tick_pre::Game<'_>::native_client_tick_pre"
+kind = "HEAD"
+helper = "src/mixins/armorposer_tick_pre.rs"
+bindings = [{ name = "game", ty = "&mut Game<'_>", value = "&mut *self" }]
+
+[[native.module]]
+id = "armorposer_native"
+file = "crates/horizon-client/src/game/network/remote/mod.rs"
+name = "armorposer_native"
+source = "src/mixins/armorposer_native.rs"
+
+# Mod Menu's config screen factory: the mod's page in Options > Mods is its own screen.
+[[native.mixin]]
+id = "armorposer_open_config"
+target = "horizon_client::game::native_hooks::Game<'_>::native_settings_refresh"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/armorposer_open_config.rs"
+bindings = [
+    { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+    { name = "i", ty = "usize", value = "i" },
+]
+
+# ... and closing it goes back to the Mods page.
+[[native.mixin]]
+id = "armorposer_close_config"
+target = "horizon_client::game::native_hooks::Game<'_>::close_mod_screen"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/armorposer_close_config.rs"
+bindings = [{ name = "game", ty = "&mut Game<'_>", value = "&mut *self" }]
+
+# The pose and stand lists draw an armor stand, which `DrawContext::entity` refuses.
+[[native.module]]
+id = "armorposer_preview"
+file = "crates/horizon-client/src/game/entities/armor_stands.rs"
+name = "armorposer_preview"
+source = "src/mixins/armorposer_preview.rs"
+
+[[native.mixin]]
+id = "armorposer_draw_stand"
+target = "horizon_client::game::gui_entity::Game<'_>::draw_entity_with"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/armorposer_draw_stand.rs"
+bindings = [
+    { name = "game", ty = "&Game<'_>", value = "self" },
+    { name = "batch", ty = "&mut HudBatch", value = "batch" },
+    { name = "entity", ty = "&GuiEntity", value = "entity" },
+    { name = "view", ty = "GuiEntityView", value = "view" },
+    { name = "scratch", ty = "&mut Scratch", value = "scratch" },
+]
+
+[[native.mixin]]
+id = "armorposer_stand_outline"
+target = "horizon_client::game::frame_geometry::Game<'_>::mob_flame_geometry"
+kind = "HEAD"
+helper = "src/mixins/armorposer_stand_outline.rs"
+bindings = [
+    { name = "game", ty = "&Game<'_>", value = "self" },
+    { name = "camera", ty = "::glam::DVec3", value = "camera" },
+    { name = "alpha", ty = "f64", value = "alpha" },
+]
