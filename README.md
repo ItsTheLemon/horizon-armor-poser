@@ -8,7 +8,7 @@ A port of the Fabric mod [Armor Poser](https://modrinth.com/mod/armor-poser) by 
 
 **This is a 1:1 port, not a lookalike.** It is translated from the original mod's own source code, not a new mod inspired by it. The goal is that you get the same mod people play on Fabric: the same features, the same screens and the same settings. Anything that still differs is listed under [Differences from the Fabric mod](#differences-from-the-fabric-mod).
 
-![The pose screen](screenshots/screen.jpg)
+![Pose an armor stand with numbers, or pick a ready pose](screenshots/pose.gif)
 
 ## Download
 
@@ -49,6 +49,16 @@ Armor Poser gives every armor stand its own screen. Sneak, right-click a stand, 
 3. Turn on **Show Arms**, then press **Poses**, choose one and press **Apply**.
 4. Click an angle field and scroll to change it. The stand moves as you do.
 5. Press **Done** to keep the pose, or **Cancel** to put the stand back as it was.
+
+## Screenshots
+
+Taken in game with this port, on Minecraft 26.4.1.
+
+![Every angle has its own field](screenshots/menu.jpg)
+*Every angle has its own field*
+
+![The list of ready poses](screenshots/poses.jpg)
+*The list of ready poses*
 
 ## Keys
 
