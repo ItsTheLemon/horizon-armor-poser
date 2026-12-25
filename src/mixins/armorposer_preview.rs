@@ -19,6 +19,6 @@ pub(crate) fn vertices(
     let base = glam::Mat4::from_rotation_y((180.0 - body_yaw).to_radians())
         * glam::Mat4::from_scale(glam::Vec3::new(-1.0, -1.0, 1.0))
         * glam::Mat4::from_translation(glam::Vec3::new(0.0, -1.501, 0.0));
-    game.armor_stand_vertices(&stand, base, horizon_client::mobs::render::FULL_BRIGHT, None, out);
+    game.armor_stand_vertices(&stand, base, horizon_client::mobs::render::FULL_BRIGHT, false, None, out);
     Some(stand.box_size().1)
 }

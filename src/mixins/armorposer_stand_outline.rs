@@ -27,7 +27,7 @@ fn armorposer_stand_outline(game: &Game<'_>, camera: ::glam::DVec3, alpha: f64) 
         let mut stand = a.clone();
         stand.invisible = false;
         let mut vertices = Vec::new();
-        game.armor_stand_vertices(&stand, base, 240 | 240 << 8, None, &mut vertices);
+        game.armor_stand_vertices(&stand, base, 240 | 240 << 8, false, None, &mut vertices);
         game.mark_outline(&vertices, rgb);
     }
 }

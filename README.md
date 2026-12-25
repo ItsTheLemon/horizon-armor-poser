@@ -14,6 +14,7 @@ A port of the Fabric mod [Armor Poser](https://modrinth.com/mod/armor-poser) by 
 
 | Minecraft | Made for | Release | File |
 | --- | --- | --- | --- |
+| **26.4.1** | Horizon Nightly 2026-12-25 (`0342a42`) | [16.0.2-horizon.2](https://github.com/ItsTheLemon/horizon-armor-poser/releases/tag/v16.0.2-horizon.2) | [armorposer-16.0.2-horizon.2.hmod](https://github.com/ItsTheLemon/horizon-armor-poser/releases/download/v16.0.2-horizon.2/armorposer-16.0.2-horizon.2.hmod) |
 | **26.4.1** | Horizon Nightly 2026-12-24 (`ee172b7`) | [16.0.2-horizon.1](https://github.com/ItsTheLemon/horizon-armor-poser/releases/tag/v16.0.2-horizon.1) | [armorposer-16.0.2-horizon.1.hmod](https://github.com/ItsTheLemon/horizon-armor-poser/releases/download/v16.0.2-horizon.1/armorposer-16.0.2-horizon.1.hmod) |
 | **26.3** | Horizon Nightly 2026-12-20 (`c666da0`) | [16.0.2-26.3-horizon.1](https://github.com/ItsTheLemon/horizon-armor-poser/releases/tag/v16.0.2-26.3-horizon.1) | [armorposer-16.0.2-26.3-horizon.1.hmod](https://github.com/ItsTheLemon/horizon-armor-poser/releases/download/v16.0.2-26.3-horizon.1/armorposer-16.0.2-26.3-horizon.1.hmod) |
 
